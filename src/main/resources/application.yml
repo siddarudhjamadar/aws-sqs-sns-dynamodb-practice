@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: aws-sqs-sns-dynamodb-practice
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+aws:
+  region: us-east-1
+  credentials:
+    access-key-id: ${AWS_ACCESS_KEY_ID}
+    secret-access-key: ${AWS_SECRET_ACCESS_KEY}
+
+sqs:
+  queue:
+    name: practice-queue
+    wait-time-seconds: 20
+    visibility-timeout: 300
+
+sns:
+  topic:
+    name: practice-topic
+
+dynamodb:
+  table:
+    name: PracticeTable
+    region: us-east-1
+
+logging:
+  level:
+    root: INFO
+    com.aws.practice: DEBUG
+    software.amazon.awssdk: WARN
+
+server:
+  port: 8080
