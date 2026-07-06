@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: aws-sqs-sns-dynamodb-practice
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+
+aws:
+  region: us-east-1
+
+sqs:
+  queue:
+    name: practice-queue-test
+    wait-time-seconds: 20
+    visibility-timeout: 300
+
+sns:
+  topic:
+    name: practice-topic-test
+
+dynamodb:
+  table:
+    name: PracticeTableTest
+    region: us-east-1
+
+logging:
+  level:
+    root: WARN
+    com.aws.practice: DEBUG
